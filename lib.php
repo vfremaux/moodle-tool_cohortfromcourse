@@ -27,18 +27,25 @@ require_once($CFG->dirroot.'/cohort/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-function tool_cohortfromcourse_extend_course_navigation_hook() {
+/**
+ * Plugs into course navigation menu access to the tool.
+ */
+function tool_cohortfromcourse_extend_navigation_course($navigation, $course, $context) {
     global $COURSE, $PAGE;
 
     $context = context_course::instance($COURSE->id);
-    if (has_capability('tool/cohortfromcourse:import', $context) && $COURSE->id > SITEID) {
+    $caps = ['tool/cohortfromcourse:exporttomycontexts', 'tool/cohortfromcourse:exporttosystemcontext'];
+    if (has_any_capability($caps, $context) && $COURSE->id > SITEID) {
         $url = new moodle_url('/admin/tool/cohortfromcourse/index.php', array('id' => $COURSE->id));
-        $PAGE->settingsnav->find('users', navigation_node::TYPE_CONTAINER)->add(get_string('exporttocohort', 'tool_cohortfromcourse'), $url, navigation_node::TYPE_SETTING, null, 'exporttocohort', new pix_icon('i/enrolusers', ''));
+        $str = get_string('exporttocohort', 'tool_cohortfromcourse');
+        $icon = new pix_icon('i/enrolusers', '');
+        $node = $navigation->find('users', navigation_node::TYPE_CONTAINER);
+        $node->add($str, $url, navigation_node::TYPE_SETTING, null, 'exporttocohort', $icon);
     }
 }
 
 function tool_cohortfromcourse_save($oldrec, $data) {
-    global $DB;
+    global $DB, $COURSE;
 
     $roles = $data->roles;
 
@@ -72,8 +79,15 @@ function tool_cohortfromcourse_save($oldrec, $data) {
             ra.contextid = ctx.id AND
             e.status = 0 AND
             ue.status = 0 AND
+            e.courseid = ? AND
             ra.roleid '.$insql;
-    $members = $DB->get_records_sql($sql, $inparams);
+    $params[] = $COURSE->id;
+    if (!empty($inparams)) {
+        foreach ($inparams as $p) {
+            $params[] = $p;
+        }
+    }
+    $members = $DB->get_records_sql($sql, $params);
 
     // Scan and register old members.
     $oldmemberkeys = array();
@@ -87,7 +101,7 @@ function tool_cohortfromcourse_save($oldrec, $data) {
 
     if ($members) {
         // Add missing members and unregister them from old members.
-        foreach ($members as $mid) {
+        foreach ($members as $mid => $member) {
             if (!in_array($mid, $oldmemberkeys)) {
                 cohort_add_member($cohortid, $mid);
                 unset($oldmemberreg[$mid]);
@@ -99,6 +113,77 @@ function tool_cohortfromcourse_save($oldrec, $data) {
     if (!empty($oldmemberreg)) {
         foreach (array_keys($oldmemberreg) as $omid) {
             cohort_remove_member($cohortid, $omid);
+        }
+    }
+}
+
+function tool_cohortfromcourse_group_save($oldrec, $data, $group) {
+    global $DB, $COURSE;
+
+    $cohortname = $data->name .' ('.$group->name.')';
+    $cohortidnumber = $data->idnumber .'_'.$group->name;
+    $data->name = $cohortname;
+    $data->idnumber = $cohortidnumber;
+
+    if (is_null($oldrec)) {
+        unset($data->id);
+        unset($data->roles);
+
+        $data->cohortid = cohort_add_cohort($data);
+    } else {
+        $oldrec->timemodified = time();
+        $oldrec->description = $data->description;
+        $oldrec->idnumber = $data->idnumber;
+        cohort_update_cohort($data);
+        $data->cohortid = $oldrec->id;
+    }
+
+    // Now update members.
+    $sql = '
+        SELECT DISTINCT
+            ue.userid as userid
+        FROM
+            {user_enrolments} ue,
+            {enrol} e,
+            {groups_members} gm,
+            {groups} g
+        WHERE
+            ue.enrolid = e.id AND
+            e.status = 0 AND
+            ue.status = 0 AND
+            ue.userid = gm.userid AND
+            gm.groupid = g.id AND
+            g.name = ? AND
+            g.courseid = e.courseid AND
+            e.courseid = ?';
+    $params[] = $group->name;
+    $params[] = $COURSE->id;
+    $members = $DB->get_records_sql($sql, $params);
+
+    // Scan and register old members.
+    $oldmemberkeys = array();
+    $oldmemberreg = array();
+    if ($oldmembers = $DB->get_records('cohort_members', array('cohortid' => $data->cohortid))) {
+        foreach($oldmembers as $om) {
+            $oldmemberkeys[] = $om->userid;
+            $oldmemberreg[$om->userid] = true;
+        }
+    }
+
+    if ($members) {
+        // Add missing members and unregister them from old members.
+        foreach ($members as $m) {
+            if (!in_array($m->userid, $oldmemberkeys)) {
+                cohort_add_member($data->cohortid, $m->userid);
+                unset($oldmemberreg[$m->userid]);
+            }
+        }
+    }
+
+    // Remove outgoing users.
+    if (!empty($oldmemberreg)) {
+        foreach (array_keys($oldmemberreg) as $omid) {
+            cohort_remove_member($data->cohortid, $omid);
         }
     }
 }

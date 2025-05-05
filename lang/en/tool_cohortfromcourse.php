@@ -23,10 +23,32 @@
 // Privacy.
 $string['privacy:metadata'] = 'The Cohort from Course tool does not directly store any personal data about any user.';
 
-$string['pluginname'] = 'Cohort from course';
-$string['cohortfromcourse:import'] = 'Import a cohort';
-$string['exporttocohort'] = 'Export enrolled to cohort';
-$string['rolestoexport'] = 'Roles to export';
-$string['system'] = 'System level';
+$string['cohortfromcourse:exportanytosystemcontext'] = 'Can export to system context';
+
+$string['backtocourse'] = 'Go back to course';
+$string['cohortexported'] = 'Cohort(s) successfully exported';
+$string['cohortfromcourse:exportalltosystemcontext'] = 'Export enrolled users to a system context cohort from any course';
+$string['cohortfromcourse:exporttomycontexts'] = 'Export enrolled users to a course context cohort';
+$string['cohortfromcourse:exporttosystemcontext'] = 'Export enrolled users to a system context cohort';
+$string['configallowsystemcontextforall'] = 'Allow all capable users to export to system context';
+$string['confirm'] = 'Confirm';
+$string['coursecohort'] = 'Cohort with all course participants';
 $string['erroremptyname'] = 'Name cannot be empty';
 $string['erroridnumbercollision'] = 'This idnumber is used for other cohort';
+$string['exportcontext'] = 'Export context';
+$string['exporttocohort'] = 'Export enrolled users to cohorts';
+$string['groupscohorts'] = 'One cohort per group';
+$string['idnumber'] = 'Cohort idnumber';
+$string['name'] = 'Cohort name';
+$string['oneofisneeded'] = 'A least one of these options is needed';
+$string['pluginname'] = 'Cohort from course';
+$string['rolestoexport'] = 'Roles to export in exported cohort';
+$string['someexist'] = 'Some cohorts exists already, Confirm ?';
+$string['system'] = 'System level';
+$string['viewcohorts'] = 'Go to cohort management';
+
+$string['configallowsystemcontextforall_desc'] = 'If enabled, enables the use if the ';
+
+$string['coursecohort_help'] = 'Makes one single course cohort named as required by the name field';
+
+$string['groupscohorts_help'] = 'Make one cohort per group using name and group name';

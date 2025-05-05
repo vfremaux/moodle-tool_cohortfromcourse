@@ -37,8 +37,14 @@ if (!$course = $DB->get_record('course', array('id' => $id))) {
 
 $url = new moodle_url('/admin/tool/cohortfromcourse/index.php', array('id' => $id));
 require_login($course);
-$context = context_system::instance();
-require_capability('tool/cohortfromcourse:import', $context);
+
+$systemcontext = context_system::instance();
+$context = context_course::instance($course->id);
+
+// Check if any of system related or course related capability.
+if (!has_capability('tool/cohortfromcourse:exporttosystemcontext', $systemcontext)) {
+    require_capability('tool/cohortfromcourse:exporttomycontexts', $context);
+}
 
 $PAGE->set_context($context);
 $PAGE->set_url($url);
@@ -53,19 +59,66 @@ if ($mform->is_cancelled()) {
 
 if ($data = $mform->get_data()) {
 
-    if ($oldrec = $DB->get_record('cohort', array('name' => $data->name))) {
+    $cohortname = $data->name;
+    $cohortidnumber = $data->idnumber;
+
+    $hascoursecohort = $oldrec = $DB->get_record('cohort', array('name' => $cohortname));
+    $hasgroupcohorts = false;
+
+    if (!empty($data->groupscohorts)) {
+        $groups = groups_get_all_groups($course->id);
+
+        if (!empty($groups)) {
+            foreach ($groups as $group) {
+                $groupname = $cohortname .' ('.$group->name.')';
+                if ($oldgrouprec = $DB->get_record('cohort', array('name' => $groupname))) {
+                    $hasgroupcohorts = true;
+                }
+            }
+        }
+    }
+
+    if ($hascoursecohort || $hasgroupcohorts) {
         $form = new Confirm_Form(new moodle_url('/admin/tool/cohortfromcourse/update.php'));
         echo $OUTPUT->header();
         echo $OUTPUT->heading(get_string('exporttocohort', 'tool_cohortfromcourse'));
+
+        echo $OUTPUT->notification(get_string('someexist', 'tool_cohortfromcourse'));
+
+        $data->roles = implode(',', $data->roles);
         $form->set_data($data);
         $form->display();
         echo $OUTPUT->footer();
         exit;
     }
 
-    tool_cohortfromcourse_save(null, $data);
+    echo $OUTPUT->header();
 
-    redirect(new moodle_url('/course/view.php', array('id' => $id)));
+    if (!empty($data->coursecohort)) {
+        $cohortdata = clone($data);
+        tool_cohortfromcourse_save(null, $cohortdata);
+    }
+
+    if (!empty($data->groupscohorts)) {
+        echo "<pre>";
+        foreach ($groups as $group) {
+            echo "Generating for group $group->name\n";
+            $cohortdata = clone($data);
+            tool_cohortfromcourse_group_save(null, $cohortdata, $group);
+        }
+        echo "</pre>";
+    }
+
+    echo $OUTPUT->notification(get_string('cohortexported', 'tool_cohortfromcourse'), 'success');
+
+    if (has_capability('moodle/cohort:view', context_system::instance())) {
+        $buttonurl = new moodle_url('/cohort/index.php');
+        echo $OUTPUT->single_button($buttonurl, get_string('viewcohorts', 'tool_cohortfromcourse'));
+    }
+    $buttonurl = new moodle_url('/course/view.php', array('id' => $id));
+    echo $OUTPUT->single_button($buttonurl, get_string('backtocourse', 'tool_cohortfromcourse'));
+    echo $OUTPUT->footer();
+    exit;
 }
 
 echo $OUTPUT->header();

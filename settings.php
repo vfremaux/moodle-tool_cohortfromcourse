@@ -23,4 +23,18 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// $ADMIN->add('accounts', new admin_externalpage('toolcohortfromcourse', get_string('pluginname', 'tool_cohortfromcourse'), new moodle_url("/admin/tool/cohortfromcourse/index.php"), 'tool/cohortfromcourse:import'));}
+if ($hassiteconfig) {
+    /*
+     * Global limits
+     * Detailed per context might override
+     * Capability enabled people might override
+     */
+    $settings = new admin_settingpage('tool_cohortfromcourse', get_string('pluginname', 'tool_cohortfromcourse'));
+    $ADMIN->add('tools', $settings);
+
+    $key = 'tool_cohortfromcourse/allowsystemcontextforall';
+    $label = get_string('configallowsystemcontextforall', 'tool_cohortfromcourse');
+    $desc = get_string('configallowsystemcontextforall_desc', 'tool_cohortfromcourse');
+    $settings->add(new admin_setting_configcheckbox($key, $label, $desc, 0));
+
+}
