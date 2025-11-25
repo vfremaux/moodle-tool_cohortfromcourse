@@ -26,12 +26,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2025043000; // The current plugin version (Date: YYYYMMDDXX).
+$plugin->version   = 2021120101; // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2022112801; // Requires this Moodle version.
 $plugin->component = 'tool_cohortfromcourse'; // Full name of the plugin (used for diagnostics).
 $plugin->maturity = MATURITY_RC;
-$plugin->release = '4.5.0 (Build 2025043000)';
-$plugin->supported = [403, 405];
+$plugin->release = '4.1.0 (Build 2021120100)';
+$plugin->supported = [401, 402];
 
 // Non moodle Attributes.
-$plugin->codeincrement = '4.5.0002';
+$plugin->codeincrement = '4.1.0002';
