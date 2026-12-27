@@ -20,6 +20,10 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 // Privacy.
 $string['privacy:metadata'] = 'L\'outil d\'Import d\'une Cohorte à Partir du Cours ne détient directement aucune donnée relative aux utilisateurs.';
 
