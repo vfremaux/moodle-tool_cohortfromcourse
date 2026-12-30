@@ -15,11 +15,14 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * This script handles the report generation in batch task for a single group. 
+ * This script handles the report generation in batch task for a single group.
  * It will produce a group Excel worksheet report that is pushed immediately to output
  * for downloading by a batch agent. No file is stored into the system.
  * groupid must be provided.
  * This script should be sheduled in a CURL call stack or a multi_CURL parallel call.
+ * @package tool_cohortfromcourse
+ * @copyright 2015 Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -31,14 +34,14 @@ require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/admin/tool/cohortfromcourse/lib.php');
 require_once($CFG->dirroot.'/admin/tool/cohortfromcourse/export_forms.php');
 
-// page parameters
+// Page parameters.
 $id = required_param('id', PARAM_INT);
 
-if (!$course = $DB->get_record('course', array('id' => $id))) {
-    print_error('coursemisconf');
+if (!$course = $DB->get_record('course', ['id' => $id])) {
+    throw new moodle_exception('coursemisconf');
 }
 
-$url = new moodle_url('/admin/tool/cohortfromcourse/update.php', array('id' => $id));
+$url = new moodle_url('/admin/tool/cohortfromcourse/update.php', ['id' => $id]);
 
 // Security.
 
@@ -54,11 +57,11 @@ $PAGE->set_url($url);
 $PAGE->set_pagelayout('admin');
 $PAGE->set_heading(get_string('pluginname', 'tool_cohortfromcourse'));
 
-// Header
+// Header.
 $mform = new Confirm_Form();
 
 if ($mform->is_cancelled()) {
-    redirect(new moodle_url('/course/view.php', array('id' => $id)));
+    redirect(new moodle_url('/course/view.php', ['id' => $id]));
 }
 
 if ($data = $mform->get_data()) {
@@ -66,7 +69,7 @@ if ($data = $mform->get_data()) {
     $data->roles = explode(',', $data->roles);
 
     if (!empty($data->coursecohort)) {
-        if ($oldrec = $DB->get_record('cohort', array('name' => $data->name))) {
+        if ($oldrec = $DB->get_record('cohort', ['name' => $data->name])) {
             // We test it again in case cohort has disapeared in the meanwhile.
             $cohortdata = clone($data);
             tool_cohortfromcourse_save($oldrec, $cohortdata);
@@ -81,8 +84,8 @@ if ($data = $mform->get_data()) {
         $groups = groups_get_all_groups($course->id);
         if (!empty($groups)) {
             foreach ($groups as $group) {
-                $groupname = $data->name .' ('.$group->name.')';
-                if ($oldrec = $DB->get_record('cohort', array('name' => $groupname))) {
+                $groupname = $data->name.' ('.$group->name.')';
+                if ($oldrec = $DB->get_record('cohort', ['name' => $groupname])) {
                     // We test it again in case cohort has disapeared in the meanwhile.
                     $cohortdata = clone($data);
                     tool_cohortfromcourse_group_save($oldrec, $cohortdata, $group);
@@ -101,7 +104,7 @@ if ($data = $mform->get_data()) {
         $buttonurl = new moodle_url('/cohort/index.php');
         echo $OUTPUT->single_button($buttonurl, get_string('viewcohorts', 'tool_cohortfromcourse'));
     }
-    $buttonurl = new moodle_url('/course/view.php', array('id' => $id));
+    $buttonurl = new moodle_url('/course/view.php', ['id' => $id]);
     echo $OUTPUT->single_button($buttonurl, get_string('backtocourse', 'tool_cohortfromcourse'));
     echo $OUTPUT->footer();
     exit;

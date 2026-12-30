@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the tool_cohortfromcourse plugin.
+ *
  * @package   tool_cohortfromcourse
  * @copyright 2015 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -25,35 +27,35 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Privacy.
-$string['privacy:metadata'] = 'L\'outil d\'Import d\'une Cohorte à Partir du Cours ne détient directement aucune donnée relative aux utilisateurs.';
-
-$string['cohortfromcourse:exportanytosystemcontext'] = 'Peut exporter vers le contexte de site';
-
 $string['backtocourse'] = 'Revenir au cours';
 $string['cohortexported'] = 'Les cohorte(s) ont été exportées';
 $string['cohortfromcourse:exportalltosystemcontext'] = 'Exporter les inscrits dans une cohorte système à partir de tous les cours';
+$string['cohortfromcourse:exportanytosystemcontext'] = 'Peut exporter vers le contexte de site';
 $string['cohortfromcourse:exporttomycontexts'] = 'Exporter les inscrits dans un contexte accessible';
 $string['cohortfromcourse:exporttosystemcontext'] = 'Exporter les inscrits dans une cohorte système';
 $string['configallowsystemcontextforall'] = 'Permettre à tous d\'exporter dans les cohortes système';
+$string['configallowsystemcontextforall_desc'] = 'Si activé, alors tous les utilisateurs ayant la possibilité d\'exporter
+au niveau du cours pourront aussi exporter ';
 $string['confirm'] = 'Confirmer';
 $string['coursecohort'] = 'Générer la cohorte de cours';
+$string['coursecohort_help'] = 'Génère une seule cohorte avec tous les participants du cours dans les rôles sélectionnés';
 $string['erroremptyname'] = 'Le nom de cohorte doit être renseigné';
 $string['erroridnumbercollision'] = 'Cet identifiant de cohorte est déjà utilisé par un autre enregistrement';
 $string['exportcontext'] = 'Contexte des cohortes générées';
 $string['exporttocohort'] = 'Faire des cohortes à partir des inscrits';
 $string['groupscohorts'] = 'Générer les cohortes de groupes';
+$string['groupscohorts_help'] = 'Génère une cohorte par groupe avec ses participants dans les rôles sélectionnés';
 $string['idnumber'] = 'Identifiant de cohorte';
 $string['name'] = 'Nom (ou préfixe) de la cohorte';
 $string['oneofisneeded'] = 'Au moins une des deux options doit être cochée.';
 $string['pluginname'] = 'Importer une cohorte à partir du cours';
+$string['privacy:metadata'] = 'L\'outil d\'Import d\'une Cohorte à Partir du Cours ne détient directement aucune donnée relative aux utilisateurs.';
+
+
 $string['rolestoexport'] = 'Rôles à exporter dans la cohorte';
 $string['someexist'] = 'Certaines cohortes existent déjà. Confirmer';
 $string['system'] = 'Cohorte système';
 $string['viewcohorts'] = 'Aller à l\'administration des cohortes';
 
-$string['configallowsystemcontextforall_desc'] = 'Si activé, alors tous les utilisateurs ayant la possibilité d\'exporter
-au niveau du cours pourront aussi exporter ';
 
-$string['coursecohort_help'] = 'Génère une seule cohorte avec tous les participants du cours dans les rôles sélectionnés';
 
-$string['groupscohorts_help'] = 'Génère une cohorte par groupe avec ses participants dans les rôles sélectionnés';

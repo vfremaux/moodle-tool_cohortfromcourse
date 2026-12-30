@@ -18,9 +18,9 @@
  * Cohort importer from course enrolled users
  *
  * @package    tool_cohortfromcourse
- * @version    moodle 2.x
  * @author     Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2015 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -32,14 +32,14 @@ require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/admin/tool/cohortfromcourse/lib.php');
 require_once($CFG->dirroot.'/admin/tool/cohortfromcourse/export_forms.php');
 
-// page parameters
+// Page parameters.
 $id = required_param('id', PARAM_INT);
 
-if (!$course = $DB->get_record('course', array('id' => $id))) {
-    print_error('coursemisconf');
+if (!$course = $DB->get_record('course', ['id' => $id])) {
+    throw new moodle_exception('coursemisconf');
 }
 
-$url = new moodle_url('/admin/tool/cohortfromcourse/index.php', array('id' => $id));
+$url = new moodle_url('/admin/tool/cohortfromcourse/index.php', ['id' => $id]);
 require_login($course);
 
 $systemcontext = context_system::instance();
@@ -58,7 +58,7 @@ $PAGE->set_heading(get_string('pluginname', 'tool_cohortfromcourse'));
 $mform = new Export_To_Cohort_Form();
 
 if ($mform->is_cancelled()) {
-    redirect(new moodle_url('/course/view.php', array('id' => $id)));
+    redirect(new moodle_url('/course/view.php', ['id' => $id]));
 }
 
 if ($data = $mform->get_data()) {
@@ -66,7 +66,7 @@ if ($data = $mform->get_data()) {
     $cohortname = $data->name;
     $cohortidnumber = $data->idnumber;
 
-    $hascoursecohort = $oldrec = $DB->get_record('cohort', array('name' => $cohortname));
+    $hascoursecohort = $oldrec = $DB->get_record('cohort', ['name' => $cohortname]);
     $hasgroupcohorts = false;
 
     if (!empty($data->groupscohorts)) {
@@ -74,8 +74,8 @@ if ($data = $mform->get_data()) {
 
         if (!empty($groups)) {
             foreach ($groups as $group) {
-                $groupname = $cohortname .' ('.$group->name.')';
-                if ($oldgrouprec = $DB->get_record('cohort', array('name' => $groupname))) {
+                $groupname = $cohortname.' ('.$group->name.')';
+                if ($oldgrouprec = $DB->get_record('cohort', ['name' => $groupname])) {
                     $hasgroupcohorts = true;
                 }
             }
@@ -119,7 +119,7 @@ if ($data = $mform->get_data()) {
         $buttonurl = new moodle_url('/cohort/index.php');
         echo $OUTPUT->single_button($buttonurl, get_string('viewcohorts', 'tool_cohortfromcourse'));
     }
-    $buttonurl = new moodle_url('/course/view.php', array('id' => $id));
+    $buttonurl = new moodle_url('/course/view.php', ['id' => $id]);
     echo $OUTPUT->single_button($buttonurl, get_string('backtocourse', 'tool_cohortfromcourse'));
     echo $OUTPUT->footer();
     exit;
@@ -127,10 +127,10 @@ if ($data = $mform->get_data()) {
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('exporttocohort', 'tool_cohortfromcourse'));
-// Todo extends to all evaluated roles based on config definitions
-$studentroleid = $DB->get_field('role', 'id', array('shortname' => 'student'));
+// Todo extends to all evaluated roles based on config definitions.
+$studentroleid = $DB->get_field('role', 'id', ['shortname' => 'student']);
 $defaults = new StdClass();
-$defaults->roles = array($studentroleid);
+$defaults->roles = [$studentroleid];
 $defaults->id = $id;
 $mform->set_data($defaults);
 $mform->display();

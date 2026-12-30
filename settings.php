@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package    tool
+ * Global settings of the tool_cohortfromcourse plugin.
+ *
+ * @package    tool_cohortfromcourse
  * @subpackage cohortfromcourse
  * @copyright  2010 Valery Fremaux <valery.fremaux@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

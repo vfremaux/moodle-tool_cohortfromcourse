@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the tool_cohortfromcourse plugin.
+ *
  * @package   tool_cohortfromcourse
  * @copyright 2015 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -25,34 +27,34 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Privacy.
-$string['privacy:metadata'] = 'The Cohort from Course tool does not directly store any personal data about any user.';
-
-$string['cohortfromcourse:exportanytosystemcontext'] = 'Can export to system context';
-
 $string['backtocourse'] = 'Go back to course';
 $string['cohortexported'] = 'Cohort(s) successfully exported';
 $string['cohortfromcourse:exportalltosystemcontext'] = 'Export enrolled users to a system context cohort from any course';
+$string['cohortfromcourse:exportanytosystemcontext'] = 'Can export to system context';
 $string['cohortfromcourse:exporttomycontexts'] = 'Export enrolled users to a course context cohort';
 $string['cohortfromcourse:exporttosystemcontext'] = 'Export enrolled users to a system context cohort';
 $string['configallowsystemcontextforall'] = 'Allow all capable users to export to system context';
+$string['configallowsystemcontextforall_desc'] = 'If enabled, enables the use if the ';
 $string['confirm'] = 'Confirm';
 $string['coursecohort'] = 'Cohort with all course participants';
+$string['coursecohort_help'] = 'Makes one single course cohort named as required by the name field';
 $string['erroremptyname'] = 'Name cannot be empty';
 $string['erroridnumbercollision'] = 'This idnumber is used for other cohort';
 $string['exportcontext'] = 'Export context';
 $string['exporttocohort'] = 'Export enrolled users to cohorts';
 $string['groupscohorts'] = 'One cohort per group';
+$string['groupscohorts_help'] = 'Make one cohort per group using name and group name';
 $string['idnumber'] = 'Cohort idnumber';
 $string['name'] = 'Cohort name';
 $string['oneofisneeded'] = 'A least one of these options is needed';
 $string['pluginname'] = 'Cohort from course';
+$string['privacy:metadata'] = 'The Cohort from Course tool does not directly store any personal data about any user.';
+
+
 $string['rolestoexport'] = 'Roles to export in exported cohort';
 $string['someexist'] = 'Some cohorts exists already, Confirm ?';
 $string['system'] = 'System level';
 $string['viewcohorts'] = 'Go to cohort management';
 
-$string['configallowsystemcontextforall_desc'] = 'If enabled, enables the use if the ';
 
-$string['coursecohort_help'] = 'Makes one single course cohort named as required by the name field';
 
-$string['groupscohorts_help'] = 'Make one cohort per group using name and group name';

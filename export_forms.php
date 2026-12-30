@@ -18,9 +18,9 @@
  * Cohort importer from course enrolled users
  *
  * @package    tool_cohortfromcourse
- * @version    moodle 2.x
  * @author     Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2015 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -28,17 +28,22 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * Export To Cohort Form class.
+ */
 class Export_To_Cohort_Form extends moodleform {
 
+    /**
+     * Form definition.
+     */
     public function definition() {
         global $DB, $COURSE;
 
-        $systemcontext = context_system::instance();
         $currentcatcontext = context_coursecat::instance($COURSE->category);
-        $config = get_config('tool_cohortfromcourse');
         $mform = $this->_form;
 
         $mform->addElement('hidden', 'id');
@@ -54,7 +59,7 @@ class Export_To_Cohort_Form extends moodleform {
         $roles = [];
         foreach (array_values($rolesallowed) as $roleid) {
             $fixedrole = $DB->get_record('role', ['id' => $roleid]);
-            if ($fixedrole)  {
+            if ($fixedrole) {
                 $roles[$roleid] = $fixedrole;
             }
         }
@@ -76,7 +81,7 @@ class Export_To_Cohort_Form extends moodleform {
         $mform->addElement('text', 'name', get_string('name', 'tool_cohortfromcourse'));
         $mform->setType('name', PARAM_CLEANHTML);
 
-        $mform->addElement('text', 'idnumber', get_string('idnumber','tool_cohortfromcourse'));
+        $mform->addElement('text', 'idnumber', get_string('idnumber', 'tool_cohortfromcourse'));
         $mform->setType('idnumber', PARAM_TEXT);
 
         $mform->addElement('textarea', 'description', get_string('description'));
@@ -85,6 +90,13 @@ class Export_To_Cohort_Form extends moodleform {
         $this->add_action_buttons(true);
     }
 
+    /**
+     * Form validation.
+     * @param object $data
+     * @param array $files
+     * @return mixed
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function validation($data, $files = null) {
         global $DB;
 
@@ -100,9 +112,9 @@ class Export_To_Cohort_Form extends moodleform {
         }
 
         if (!empty($data['idnumber'])) {
-            $oldrec = $DB->get_record('cohort', array('name' => $data['name']));
+            $oldrec = $DB->get_record('cohort', ['name' => $data['name']]);
             if ($oldrec) {
-                $oldrecwithidnumber = $DB->get_record('cohort', array('idnumber' => $data['idnumber']));
+                $oldrecwithidnumber = $DB->get_record('cohort', ['idnumber' => $data['idnumber']]);
                 if ($oldrecwithidnumber) {
                     if ($oldrec->id != $oldrecwithidnumber) {
                         $errors['idnumber'] = get_string('erroridnumbercollision', 'tool_cohortfromcourse');
@@ -114,14 +126,19 @@ class Export_To_Cohort_Form extends moodleform {
         return $errors;
     }
 
+    /**
+     * Get category options.
+     * @param int $currentcontextid
+     * @return mixed
+     */
     protected function get_category_options($currentcontextid) {
         $displaylist = core_course_category::make_categories_list('moodle/cohort:manage');
-        $options = array();
+        $options = [];
         $syscontext = context_system::instance();
         if (has_capability('moodle/cohort:manage', $syscontext)) {
             $options[$syscontext->id] = $syscontext->get_context_name();
         }
-        foreach ($displaylist as $cid=>$name) {
+        foreach ($displaylist as $cid => $name) {
             $context = context_coursecat::instance($cid);
             $options[$context->id] = $name;
         }
@@ -134,9 +151,15 @@ class Export_To_Cohort_Form extends moodleform {
     }
 }
 
+/**
+ * Confirm Form class.
+ */
 class Confirm_Form extends moodleform {
 
-    function definition() {
+    /**
+     * Form definition.
+     */
+    public function definition() {
         $mform = $this->_form;
 
         $mform->addElement('hidden', 'id');

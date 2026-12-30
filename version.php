@@ -18,7 +18,6 @@
  * Version details.
  *
  * @package     tool_cohortfromcourse
- * @category    tool
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @copyright   2016 Valery Fremaux (http://www.mylearningfactory.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -38,4 +37,4 @@ $plugin->release = '4.5.0 (Build 2025043000)';
 $plugin->supported = [403, 405];
 
 // Non moodle Attributes.
-$plugin->codeincrement = '4.5.0004';
+$plugin->codeincrement = '4.5.0005';

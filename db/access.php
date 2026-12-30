@@ -28,37 +28,37 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$capabilities = array(
+$capabilities = [
 
     // Allows the user to generate cohorts to available course categories context.
-    'tool/cohortfromcourse:exporttomycontexts' => array(
+    'tool/cohortfromcourse:exporttomycontexts' => [
         'riskbitmask' => RISK_SPAM,
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSECAT,
-        'archetypes' => array(
-            'manager' => CAP_ALLOW
-        ),
-    ),
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 
     // Allows the user to generate cohorts in system context.
     // Although having a system scope, this capability will only affect the courses
     // with allowed role in it.
-    'tool/cohortfromcourse:exporttosystemcontext' => array(
+    'tool/cohortfromcourse:exporttosystemcontext' => [
         'riskbitmask' => RISK_SPAM,
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
-        'archetypes' => array(
-            'editingteacher' => CAP_ALLOW
-        ),
-    ),
+        'archetypes' => [
+            'editingteacher' => CAP_ALLOW,
+        ],
+    ],
 
     // Allows the user to generate cohorts in system context from any course.
-    'tool/cohortfromcourse:exportanytosystemcontext' => array(
+    'tool/cohortfromcourse:exportanytosystemcontext' => [
         'riskbitmask' => RISK_SPAM,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
-        'archetypes' => array(
-            'manager' => CAP_ALLOW
-        ),
-    ),
-);
+        'archetypes' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
+];
